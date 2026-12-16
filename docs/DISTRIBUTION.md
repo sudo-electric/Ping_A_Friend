@@ -1,6 +1,6 @@
 # Single-file Linux test build
 
-Reviewed November 4, 2026 against application 0.2.2.
+Reviewed December 16, 2026 against application 0.3.0.
 
 The release ZIP contains one executable, `Ping_A_Friend-linux-x86_64`. Share that
 ZIP or executable, rather than the working project folder. The executable bundles
@@ -144,3 +144,23 @@ builds must be updated before they can read a version 2 export.
 Moving installations and upgrading SQLite structure are separate operations.
 [SCHEMA.md](SCHEMA.md) explains the legacy database marker and compatible startup
 table creation; the file transfer is not a general schema migration framework.
+
+
+## Scheduled reports and reminders (0.3.0)
+
+Source version 0.3.0 includes the optional calendar module.
+[CALENDAR.md](CALENDAR.md) documents app-owned schedules, reminder/report results,
+optional .ics copies (no calendar APIs/synchronization), and the private calendar
+SQLite sidecar. Core tables and database marker are unchanged. Tasks/results are
+not yet included in .paf transfers. Explicitly selected scheduled reports/reminders
+use the existing provider queue. The December 16 publication review supersedes the
+earlier local-only instruction; private installation state remains excluded.
+
+## Source 0.3.0 review build
+
+The December 16 build is written under `dist/review-0.3.0/`, separately from older
+artifacts. It uses the updated dependency set and the same allowlisted staging and
+decompressed private-marker audit. Builds, checksums and audit JSON remain ignored
+by Git; a source push does not upload a binary or any installation profile. The
+Linux executable targets x86_64/glibc2.39 and remains unsigned; packaging checks do
+not replace the previously declined compiled-server runtime test.

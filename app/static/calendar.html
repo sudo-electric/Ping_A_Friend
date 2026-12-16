@@ -1,0 +1,30 @@
+<details id="calendar-panel">
+  <summary>Scheduled reports &amp; reminders</summary>
+  <p>Schedule month-to-date reports or reminders for your saved notification providers. Results and delivery status stay here too. No calendar account connection is needed.</p>
+  <p class="detail">Optional calendar downloads are reminder copies, not reports. Calendar files include the next year of individual reminders. Changes or deletion in your calendar do not change these tasks. After changing a task here, manage its old calendar copies yourself; reimporting may create duplicates. Your calendar controls whether alarms appear.</p>
+  <p id="calendar-unavailable" class="detail" hidden></p>
+  <div id="calendar-controls">
+    <details id="calendar-editor"><summary>Add or edit a task</summary>
+    <form id="calendar-form">
+      <input id="calendar-id" type="hidden">
+      <div class="grid">
+        <label>Task title<input id="calendar-title" maxlength="100" required placeholder="Check home devices"></label>
+        <label>Group<select id="calendar-group" required></select></label>
+        <label>Task<select id="calendar-action"><option value="report">Month-to-date report (UTC)</option><option value="reminder">Reminder</option></select></label>
+        <label>First date and time<input id="calendar-start" type="datetime-local" required></label>
+        <label>Time zone<input id="calendar-timezone" required maxlength="100" placeholder="America/New_York"></label>
+        <label>Repeat<select id="calendar-repeat"><option value="once">Once</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month on this date</option></select></label>
+      </div>
+      <fieldset><legend>Send through</legend><div id="calendar-providers"></div><p class="detail">Choose none to save results locally only. Providers must be saved, enabled, and allowed for the selected group in notification settings. SMS can incur charges.</p></fieldset>
+      <label>Reminder note (optional)<textarea id="calendar-note" rows="2" maxlength="1000"></textarea></label>
+      <p class="detail">The title and note are included in the calendar file. No device addresses, access keys or provider credentials are added. Monthly dates that do not exist (such as the 31st) and skipped daylight-saving times are skipped. Repeated clock times run once, at the first occurrence.</p>
+      <label class="check-label"><input id="calendar-enabled" type="checkbox" checked>Enable this task</label>
+      <div class="setup-actions"><button id="calendar-save" type="submit">Save task</button><button id="calendar-clear" type="button">Clear form</button></div>
+    </form></details>
+    <p id="calendar-result" role="status"></p>
+    <p class="detail">The app must be running to complete tasks. After downtime it catches up with the latest missed occurrence once, then continues. Reports use saved observations from the start of the UTC month through the scheduled time; they do not force a recheck. A past date runs now using that historical cutoff and sends to your selected providers. Each occurrence queues once; delivery acceptance is not proof it was read. To test again after completion, create a new task or choose a new date/time; editing the same completed occurrence will not resend it. Pausing and resuming skips paused occurrences.</p>
+    <h3>Saved tasks</h3><div id="calendar-tasks"></div>
+    <h3>Completed tasks &amp; saved reports</h3><p class="detail">Latest 100 results within 60 days. Results remain after cancelling a task.</p><div id="calendar-history"></div>
+    <p class="detail">This local test module uses separate calendar storage. Schedules and their results are not included in installation transfer files yet. Disabling or removing a task here cannot remove copies already imported into another calendar.</p>
+  </div>
+</details>

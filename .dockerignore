@@ -31,3 +31,5 @@ tools
 
 # Encrypted installation exports still contain private data.
 *.paf
+
+*.ics

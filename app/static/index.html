@@ -8,6 +8,8 @@
   <script src="/static/privacy.js" defer></script>
   <script src="/static/history.js" defer></script>
   <script src="/static/app.js" defer></script>
+  <link rel="stylesheet" href="/static/calendar.css">
+  <script src="/static/calendar.js" defer></script>
 </head>
 <body>
   <main>
@@ -47,6 +49,7 @@
       <p class="detail">Available time includes partial availability. Unknown time includes periods before monitoring started or after measurements expired. Device incidents count confirmed failures once per occurrence.</p>
       <div id="monthly-report" class="grid" aria-live="polite"></div>
     </section>
+    <section class="activity" id="calendar-events" aria-label="Local schedules and calendar reminders"></section>
     <section class="activity"><details id="notification-settings"><summary>Notifications &amp; integrations</summary>
       <p>Send your own group alerts through Discord, Slack, Telegram, or Twilio SMS. Friend sharing and alerts when this host loses internet require a separate sharing service, which is not connected yet.</p>
       <form id="notification-form">

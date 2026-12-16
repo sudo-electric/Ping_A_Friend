@@ -1,6 +1,8 @@
 import asyncio
 import os
 import hmac
+import logging
+import sqlite3
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -30,6 +32,12 @@ STATIC = Path(__file__).parent / "static"
 def create_app(settings=None, db_path=None, transports=None, background=True, settings_path=None,
                lan_mode=None, access_key_path=None):
     lan = os.environ.get("PAF_LAN_MODE", "0") == "1" if lan_mode is None else lan_mode
+    calendar_class = calendar_router = None
+    if os.environ.get('PAF_CALENDAR_ENABLED', '1') != '0':
+        try:
+            from .calendar_events import CalendarEvents as calendar_class, router as calendar_router
+        except ImportError:
+            logging.getLogger(__name__).error('Optional calendar module missing/unavailable; monitoring continues')
     @asynccontextmanager
     async def lifespan(app):
         app.state.access = Access(lan, access_key_path)
@@ -43,11 +51,24 @@ def create_app(settings=None, db_path=None, transports=None, background=True, se
         app.state.observer_instance = uuid4().hex
         notifier = Notifier(store)
         app.state.notifier = notifier
+        app.state.calendar_events = None
+        if calendar_class is not None:
+            try:
+                app.state.calendar_events = calendar_class(monitor, notifier=notifier)
+            except (OSError, ValueError, sqlite3.Error):
+                logging.getLogger(__name__).error('Optional local schedules unavailable; monitoring continues')
+        calendar_task = asyncio.create_task(app.state.calendar_events.loop()) if background and app.state.calendar_events else None
         task = asyncio.create_task(monitor.loop()) if background else None
         delivery_task = asyncio.create_task(notifier.loop(monitor)) if background else None
         try:
             yield
         finally:
+            if calendar_task:
+                calendar_task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await calendar_task
+            if app.state.calendar_events:
+                app.state.calendar_events.close()
             if delivery_task:
                 delivery_task.cancel()
                 with suppress(asyncio.CancelledError):
@@ -345,6 +366,12 @@ def create_app(settings=None, db_path=None, transports=None, background=True, se
                 save_settings(candidate, settings_path or config_path())
             except OSError:
                 raise HTTPException(500, "Settings could not be saved. Check that the application data folder is writable.")
+            calendar_events = app.state.calendar_events
+            if calendar_events:
+                try:
+                    calendar_events.rename_owner(current.local_user, new_user)
+                except sqlite3.Error:
+                    calendar_events.last_error = 'Task ownership could not update. Review local calendar storage.'
             monitor.settings = candidate
             monitor.transports = {p.id: monitor.transports.get(p.id) or build_transport(p.transport) for p in candidate.peers}
         # The running observer uses the new settings on its next cycle; no restart.
@@ -366,6 +393,12 @@ def create_app(settings=None, db_path=None, transports=None, background=True, se
             raise HTTPException(409, str(exc)) from exc
         return monitor.snapshot(monitor.settings.local_user)
 
+    if calendar_router is not None:
+        app.include_router(calendar_router)
+    else:
+        @app.get('/api/calendar', include_in_schema=False)
+        async def calendar_unavailable():
+            raise HTTPException(503, 'Local schedules are disabled or unavailable; monitoring is independent')
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     return app
 

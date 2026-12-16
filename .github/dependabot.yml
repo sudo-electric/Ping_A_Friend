@@ -10,5 +10,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 2
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
 # Updates are proposed as pull requests, never automatically merged.
 # Keep requirements.txt and requirements-runtime.txt consistent when reviewing Python updates.

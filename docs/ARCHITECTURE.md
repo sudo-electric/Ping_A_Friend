@@ -1,6 +1,6 @@
 # Current architecture
 
-Reviewed November 4, 2026 against application 0.2.2. This document describes working
+Reviewed December 16, 2026 against source 0.3.0. This document describes working
 code; proposed friend/bot connections are listed separately below.
 
 ## Runtime
@@ -11,7 +11,8 @@ Paired browser on host / LAN / customer-provided private route
       ├─ Monitor → sequential groups → batches of 2–5 ICMP/TCP probes
       ├─ SQLite → checks, incidents, availability and delayed-response history
       ├─ Notifier → durable queue → optional Discord / Slack / Telegram / Twilio
-      └─ Transfer → encrypted file export / explicit restore to a fresh host
+      ├─ Transfer → encrypted file export / explicit restore to a fresh host
+      └─ Optional CalendarEvents → separate SQLite → schedules → Notifier queue / .ics copies
 ```
 
 One process and one Uvicorn worker own a profile. Startup loads JSON configuration,
@@ -84,7 +85,7 @@ The current database has 13 application tables. Configuration and keys live
 outside SQLite. [SCHEMA.md](SCHEMA.md) lists every table/column, retention rule,
 constraint, and the distinction between the three version numbers:
 
-- Application release: `0.2.2`.
+- Application source version: `0.3.0`.
 - Database marker: legacy `schema_version=1`.
 - Transfer payload: `2`, with payload `1` still readable.
 
@@ -144,3 +145,14 @@ Twingate administration integration, n8n connector or Cloudflare relay in the ap
 Cloudflare/Telegram command designs were earlier options, not current features.
 Chosen personal states (Available/Busy/Do Not Disturb) also remain proposals and
 must stay distinct from measured device availability.
+
+
+## Scheduled reports and reminders (0.3.0)
+
+Source version 0.3.0 includes the optional calendar module.
+[CALENDAR.md](CALENDAR.md) documents app-owned schedules, reminder/report results,
+optional .ics copies (no calendar APIs/synchronization), and the private calendar
+SQLite sidecar. Core tables and database marker are unchanged. Tasks/results are
+not yet included in .paf transfers. Explicitly selected scheduled reports/reminders
+use the existing provider queue. The December 16 publication review supersedes the
+earlier local-only instruction; private installation state remains excluded.

@@ -1,6 +1,6 @@
 # Address privacy
 
-Reviewed November 4, 2026 against application 0.2.2.
+Reviewed December 16, 2026 against application 0.3.0.
 
 IP addresses are hidden by default whenever the dashboard opens or reloads.
 Device names and configured hostnames remain visible so devices can be identified.

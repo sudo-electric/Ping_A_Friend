@@ -101,3 +101,23 @@ include. The exact same pinned runtime set is now `requirements-runtime.txt`, a
 requirements filename fetched by Dependabot. Development/build includes, native
 launchers, Docker, license collection and documentation use the new name. The
 rename changes no runtime package versions and leaves installed private data alone.
+
+## December 16 review
+
+Six dependency PRs were inspected. Source review integrates #1–#5 as a compatible
+tested set. #2 (pydantic-core alone) must not be merged independently of the matching
+Pydantic update. Docker PR#6 proposes Python3.15 and is not adopted without a
+dedicated container/interpreter test. No dependency PR was blindly auto-merged.
+
+GitHub alert reads returned zero open secret-scanning and code-scanning findings.
+Three open dependency records describe the same OpenTelemetry parser issue, fixed
+by1.45.2 in this review branch; these remain open against main until integration.
+The new Tests and publication checks workflow runs the full Python suite, browser
+logic tests, dependency audit and generic source/history scan with read-only token
+permissions and pinned action SHAs. Dependabot also checks GitHub Actions weekly.
+No private installation profile is present or required in CI.
+
+Repository settings were re-read December16: public visibility, Dependabot security
+updates, secret scanning and push protection remain enabled; the default-branch
+history ruleset remains active. Non-provider secret-pattern and validity checks
+remain disabled, as previously documented; no broader claim is made.

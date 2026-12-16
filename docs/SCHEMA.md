@@ -1,14 +1,15 @@
 # Database schema and upgrade behavior
 
-Reviewed November 4, 2026 against application 0.2.2. The local database's table and
-column metadata matches a fresh database initialized by this source. No private
-records, addresses, credentials, or machine-specific paths are reproduced here.
+Reviewed December 16, 2026 against source 0.3.0. The core inventory remains 13
+tables with legacy marker 1; the optional calendar sidecar is documented separately
+below and in CALENDAR.md. Fresh-schema and earlier-sidecar upgrade behavior are
+covered by tests. No private records, addresses, credentials or host paths appear here.
 
 ## Three different version numbers
 
 | Version | Current value | Meaning |
 | --- | --- | --- |
-| Application version | `0.2.2` | The source/build release, declared in `app/__init__.py` and `pyproject.toml`. |
+| Application version | `0.3.0` source | Declared in `app/__init__.py` and `pyproject.toml`; includes calendar scheduling. |
 | SQLite schema marker | `1` | A legacy marker inserted in `schema_version`; it does not describe every later table addition. |
 | Encrypted transfer payload | `2` | The structure inside a `.paf` export. The reader also accepts payload `1` from 0.2.1. |
 
@@ -160,3 +161,14 @@ Source: [Store](../app/store.py), [availability/reporting](../app/presence.py),
 [delay history](../app/delay_history.py), [notifier](../app/notify.py), and
 [transfer format](../app/migration.py). See [data handling](DATA_HANDLING.md) for
 network traffic and protection boundaries.
+
+
+## Scheduled reports and reminders (0.3.0)
+
+Source version 0.3.0 includes the optional calendar module.
+[CALENDAR.md](CALENDAR.md) documents app-owned schedules, reminder/report results,
+optional .ics copies (no calendar APIs/synchronization), and the private calendar
+SQLite sidecar. Core tables and database marker are unchanged. Tasks/results are
+not yet included in .paf transfers. Explicitly selected scheduled reports/reminders
+use the existing provider queue. The December 16 publication review supersedes the
+earlier local-only instruction; private installation state remains excluded.
