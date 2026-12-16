@@ -193,3 +193,14 @@ marker checks and124 existing reachable historical blobs, with zero findings.
 The clean build-only environment produced a706-member Linux package with zero
 private-marker findings; ZIP integrity and binary SHA256 matched, and test/audit
 modules were absent. The binary was not executed or uploaded.
+
+### GitHub PR verification
+
+PR#7 CI ran the full unmodified Python suite successfully:134 tests, including the
+real TCP socket case omitted locally. All JavaScript tests, publication checks and
+dependency audit passed. Initial CodeQL review flagged the new JS test harness's
+VM-based loading of a fixed local file and a lowercase-only negative assertion.
+The harness now loads a statically named module with restored fake globals and
+checks escaped output without a filtering regexp. No CodeQL rule was disabled and
+no alert was dismissed to hide these findings. Application code/build inputs did
+not change for this test-harness follow-up.

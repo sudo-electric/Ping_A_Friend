@@ -1,8 +1,5 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
-const path = require('node:path');
 
 test('schedule form submits selected provider, defaults to report, and renders safe delivery status', async () => {
   const nodes = new Map();
@@ -20,27 +17,41 @@ test('schedule form submits selected provider, defaults to report, and renders s
   node('calendar-providers').children=[{}];
   node('calendar-group').value='home';
   const requests=[];
-  const context=vm.createContext({Date,Intl,AbortSignal,encodeURIComponent,
+  const replacements = {
     addressPrivacy:{screen:v=>v},location:{replace:()=>{}},setInterval:()=>{},
     window:{addEventListener:()=>{}},
     document:{getElementById:node,querySelectorAll:s=>s==='#calendar-providers input' ? inputs : []},
     fetch:async (url,options) => {
       requests.push({url,options});
       return {ok:true,status:200,text:async()=>'',json:async()=>data};
-    }});
-  vm.runInContext(fs.readFileSync(path.join(__dirname,'../app/static/calendar.js'),'utf8'),context);
-  await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(node('calendar-action').value,'report');
-  assert.equal(inputs[0].disabled,false);
-  assert.equal(inputs[1].disabled,true);
-  assert.match(node('calendar-history').innerHTML,/discord: accepted/);
-  assert.doesNotMatch(node('calendar-history').innerHTML,/<script>/);
-  inputs[0].checked=true;
-  node('calendar-title').value='Midmonth report';
-  await node('calendar-form').listeners.submit({preventDefault(){}});
-  const posted=requests.find(r=>r.options?.method==='POST');
-  const payload=JSON.parse(posted.options.body);
-  assert.equal(payload.action,'report');
-  assert.deepEqual(payload.providers,['discord']);
-  assert.match(node('calendar-result').textContent,/queued/);
+    }};
+  const originals = new Map(Object.keys(replacements).map(key => [key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+  try {
+    for (const [key,value] of Object.entries(replacements)) {
+      Object.defineProperty(globalThis,key,{value,writable:true,configurable:true});
+    }
+    // Load only the statically named application module; no text evaluation.
+    require('../app/static/calendar.js');
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(node('calendar-action').value,'report');
+    assert.equal(inputs[0].disabled,false);
+    assert.equal(inputs[1].disabled,true);
+    assert.match(node('calendar-history').innerHTML,/discord: accepted/);
+    assert.ok(!node('calendar-history').innerHTML.toLowerCase().includes('<script'));
+    assert.ok(node('calendar-history').innerHTML.includes('&lt;script&gt;bad&lt;/script&gt;'));
+    inputs[0].checked=true;
+    node('calendar-title').value='Midmonth report';
+    await node('calendar-form').listeners.submit({preventDefault(){}});
+    const posted=requests.find(r=>r.options?.method==='POST');
+    const payload=JSON.parse(posted.options.body);
+    assert.equal(payload.action,'report');
+    assert.deepEqual(payload.providers,['discord']);
+    assert.match(node('calendar-result').textContent,/queued/);
+  } finally {
+    delete require.cache[require.resolve('../app/static/calendar.js')];
+    for (const [key,descriptor] of originals) {
+      if (descriptor) Object.defineProperty(globalThis,key,descriptor);
+      else delete globalThis[key];
+    }
+  }
 });
