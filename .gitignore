@@ -31,3 +31,6 @@ config*.json
 
 # Encrypted installation exports still contain private data.
 *.paf
+
+# Calendar reminder copies may contain user-entered task notes.
+*.ics

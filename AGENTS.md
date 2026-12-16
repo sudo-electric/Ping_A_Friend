@@ -1,6 +1,6 @@
 # Ping_A_Friend project guidance
 
-Reviewed November 4, 2026. Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md) before product
+Reviewed December 16, 2026. Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md) before product
 or architecture changes. It records current requirements and separates working
 features from proposals. Update it when a decision or verified implementation changes.
 
@@ -69,3 +69,21 @@ Commit/push completed verified work to the existing public repository.
 The compiled-server runtime test was declined earlier. Do not repeat it without
 fresh authorization or claim the final binary was run end-to-end. Source tests,
 archive privacy/integrity checks and user-reported pairing are separate evidence.
+
+
+Calendar scheduling is now part of source version 0.3.0. On December 16 the user
+reported over a month of successful live notification testing and authorized a
+sanity/privacy/PR review followed by a GitHub push. This supersedes the earlier
+local-only/no-push instruction. Publish checked source on a review branch with a PR;
+never include private state or build artifacts. The optional calendar module owns
+a sidecar DB and its UI assets; core schema stays independent. Use app-owned
+schedules and .ics copies only, no calendar APIs/account credentials. Scheduled tasks
+may queue messages to explicitly selected saved/enabled providers. Preserve time-zone/
+DST and missed-run semantics, explicit cancellation choices, saved-history retention,
+private-state exclusions and disabled-feature independence. Existing .paf transfers
+do not include the calendar sidecar. See docs/CALENDAR.md.
+
+Preserve the original pre-calendar source at annotated tag `baseline-v0.2.2`
+(commit `f0df087b18895efd5a543c8a0f6bc8039ab966e5`). Do not move/delete that tag or
+rewrite original history. Development and maintenance continue on main/new branches.
+The user explicitly authorized merging PR#7 while keeping this starting point.

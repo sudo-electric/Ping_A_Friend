@@ -1,0 +1,11 @@
+#calendar-panel > summary { cursor: pointer; font-weight: 600; }
+#calendar-panel form { margin: 20px 0; }
+#calendar-panel textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #7cc7ff40; border-radius: 8px; padding: 10px; }
+#calendar-tasks { display: grid; gap: 12px; }
+#calendar-tasks .notice { margin: 0; }
+#calendar-tasks button, #calendar-tasks a { margin: 4px 6px 4px 0; }
+.calendar-commands { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.calendar-remove { margin-top: 10px; }
+.calendar-history-scroll { max-height: 30rem; overflow-y: auto; scrollbar-width: thin; }
+.calendar-history-scroll .notice { margin: 10px 0; }
+#calendar-panel .detail, #calendar-panel .notice { overflow-wrap: anywhere; }

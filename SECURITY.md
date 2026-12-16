@@ -1,6 +1,6 @@
 # Security
 
-Reviewed November 4, 2026 against application 0.2.2.
+Reviewed December 16, 2026 against application 0.3.0.
 
 Ping_A_Friend is a local monitoring application in active development. Security
 fixes target the current `main` branch; update older source installs and compiled
@@ -87,3 +87,12 @@ already established private channel before sharing sensitive details.
 
 Repository-level security settings are managed on GitHub and recorded in
 [the repository security configuration notes](docs/REPOSITORY_SECURITY.md).
+
+
+Source version 0.3.0 includes separate owner-protected calendar
+schedules/storage and .ics downloads. Calendar title/notes exported by the user
+are plaintext in those files; keys and device addresses are not automatically
+added. Schedule results stay local; explicitly selected providers receive a bounded
+report summary or reminder through the existing protected queue. No calendar API
+credentials are requested.
+See [CALENDAR.md](docs/CALENDAR.md) for the sidecar/transfer boundary.

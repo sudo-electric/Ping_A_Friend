@@ -1,6 +1,9 @@
 # Ping_A_Friend
 
-A local network monitoring application. Documentation reviewed November 4, 2026 against version **0.2.2**. Python FastAPI, SQLite, and a responsive dashboard with a midnight blue background and softly illuminated cards: green reachability, blue latency, turquoise network status, amber warnings, red failures, and muted violet unavailable states. No frontend build tooling required.
+A local network monitoring application. Source version **0.3.0**, reviewed
+December 16, 2026, includes scheduled reports and reminders through your selected
+notification providers. Python FastAPI, SQLite, and a responsive midnight-blue
+dashboard with softly illuminated status cards. No frontend build tooling required.
 
 ## What works today
 
@@ -278,7 +281,7 @@ reporting, and [data handling](docs/DATA_HANDLING.md) for what is stored and sen
 ## Database reference
 
 [SCHEMA.md](docs/SCHEMA.md) lists the current 13 application tables and explains why
-the legacy database marker remains `1` while the app is `0.2.2` and transfer payload
+the legacy database marker remains `1` while the app is `0.3.0` and transfer payload
 is `2`. Compatible tables are initialized at startup; no general ordered schema
 migration framework is implemented. Definitions and keys remain outside SQLite.
 
@@ -292,4 +295,27 @@ migration framework is implemented. Definitions and keys remain outside SQLite.
 | [Data handling](docs/DATA_HANDLING.md) | Information collected, stored, logged, and transmitted. |
 | [Distribution and transfers](docs/DISTRIBUTION.md) | Single-file builds, private profiles, browser pairing, and moving data. |
 | [Security policy](SECURITY.md) | Protections, limits, and private vulnerability reporting. |
+| [Scheduled reports](docs/CALENDAR.md) | App-owned schedules, optional calendar copies and provider delivery. |
 | [Validation](docs/VALIDATION.md) | Dated test/build evidence and what remains unverified. |
+
+## Scheduled reports and reminders
+
+**Scheduled reports & reminders** schedules delivery through selected enabled
+Discord, Slack, Telegram or Twilio providers. It also keeps local results for reminders and
+month-to-date reports, plus `.ics` downloads for a user's own calendar. The
+app stores/runs tasks locally; calendar copies do not synchronize edits/deletion.
+The module uses separate schedule storage and connects to the existing provider
+delivery queue when destinations are explicitly selected. Its
+controls and limits are in [CALENDAR.md](docs/CALENDAR.md). Restart the source app
+and refresh to test it. Private state and locally built binaries are excluded from Git. The calendar
+sidecar is not yet included in installation transfers; back it up separately.
+
+## Original starting point
+
+The pre-calendar source is preserved at the permanent
+[`baseline-v0.2.2`](https://github.com/sudo-electric/Ping_A_Friend/tree/baseline-v0.2.2)
+tag, commit `f0df087`. Use that snapshot as the original starting point; ongoing
+updates belong on `main` or a new branch. Keep the baseline tag unchanged. It is a
+historical source snapshot, so maintenance/security fixes belong in derived work.
+The optional scheduling module and its separate storage remain documented in
+[CALENDAR.md](docs/CALENDAR.md).

@@ -1,6 +1,6 @@
 # Security and privacy review status
 
-Reviewed November 4, 2026 against application 0.2.2. The original focused sweep
+Reviewed December 16, 2026 against application 0.3.0. The original focused sweep
 was October 26, followed by transfer/delay-history and repository security changes
 on October 27. This is a source/documentation review with dated tests, not an
 independent penetration test or a guarantee against every vulnerability.
@@ -94,3 +94,29 @@ Source is version-controlled in the intentionally public GitHub repository.
 Initial CodeQL findings were reviewed individually; scanner settings and dated
 triage are documented separately. [VALIDATION.md](VALIDATION.md) distinguishes
 source tests, package checks, user observations and unverified deployments.
+
+
+## Scheduled reports and reminders (0.3.0)
+
+Source version 0.3.0 includes the optional calendar module.
+[CALENDAR.md](CALENDAR.md) documents app-owned schedules, reminder/report results,
+optional .ics copies (no calendar APIs/synchronization), and the private calendar
+SQLite sidecar. Core tables and database marker are unchanged. Tasks/results are
+not yet included in .paf transfers. Explicitly selected scheduled reports/reminders
+use the existing provider queue. The December 16 publication review supersedes the
+earlier local-only instruction; private installation state remains excluded.
+
+## December 16 publication sweep
+
+Added a value-redacting repository audit for source, staged blobs, reachable Git
+history and commit identities. Local checks compare known host/config/credential
+markers; CI uses generic secret patterns and forbidden-file checks without any
+private profile. Source/history checks found no matches. Synthetic private-address
+and provider fixtures are intentional test data; public DNS endpoints and generic
+IANA time-zone examples are not records of the operator's location.
+
+The compatible dependency PR set resolves and passes sandbox regression checks,
+with zero known vulnerabilities in53 audited packages. The OpenTelemetry update
+addresses the existing default-branch alerts. Authentication, provider revision
+checks, encrypted credentials and release allowlists remain. See VALIDATION.md for
+exact test limits and current publication status.

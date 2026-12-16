@@ -1,6 +1,6 @@
 # Internal data-handling reference
 
-Reviewed November 4, 2026 against Ping_A_Friend 0.2.2 source. This describes the
+Reviewed December 16, 2026 against Ping_A_Friend 0.3.0 source. This describes the
 current implementation, rather than a public privacy policy or a packet-capture
 verification of every dependency and deployment.
 
@@ -101,4 +101,15 @@ Per-friend restricted access and individual browser-session revocation are not
 implemented; resetting the owner key revokes existing paired sessions together.
 
 [SCHEMA.md](SCHEMA.md) gives the current table/column inventory and explicitly
-separates database marker 1 from application 0.2.2 and transfer payload 2.
+separates database marker 1 from application 0.3.0 and transfer payload 2.
+
+
+## Scheduled reports and reminders (0.3.0)
+
+Source version 0.3.0 includes the optional calendar module.
+[CALENDAR.md](CALENDAR.md) documents app-owned schedules, reminder/report results,
+optional .ics copies (no calendar APIs/synchronization), and the private calendar
+SQLite sidecar. Core tables and database marker are unchanged. Tasks/results are
+not yet included in .paf transfers. Explicitly selected scheduled reports/reminders
+use the existing provider queue. The December 16 publication review supersedes the
+earlier local-only instruction; private installation state remains excluded.

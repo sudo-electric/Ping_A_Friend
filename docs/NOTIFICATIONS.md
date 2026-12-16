@@ -1,6 +1,6 @@
 # Notifications and availability reports
 
-Reviewed November 4, 2026 against application 0.2.2. Owner notifications and monthly
+Reviewed December 16, 2026 against application 0.3.0. Owner notifications and monthly
 reporting are implemented in the local app.
 It does not yet connect installations, create friend accounts, or provide an
 independent heartbeat watcher. Closing the browser does not stop the running
@@ -190,3 +190,14 @@ transfer files, which have no delayed-response log; 0.2.1 builds cannot restore
 the newer transfer payload version. Upgrade the receiving build first.
 
 Database table/column details and startup upgrade behavior are in [SCHEMA.md](SCHEMA.md).
+
+
+## Scheduled reports and reminders (0.3.0)
+
+Source version 0.3.0 includes the optional calendar module.
+[CALENDAR.md](CALENDAR.md) documents app-owned schedules, reminder/report results,
+optional .ics copies (no calendar APIs/synchronization), and the private calendar
+SQLite sidecar. Core tables and database marker are unchanged. Tasks/results are
+not yet included in .paf transfers. Explicitly selected scheduled reports/reminders
+use the existing provider queue. The December 16 publication review supersedes the
+earlier local-only instruction; private installation state remains excluded.

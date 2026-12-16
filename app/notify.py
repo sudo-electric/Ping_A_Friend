@@ -6,6 +6,7 @@ This is owner notification delivery, not friend authorization or a relay.
 import asyncio
 import base64
 import json
+import hashlib
 import logging
 import re
 import time
@@ -206,6 +207,24 @@ class Notifier:
     def enqueue(self, provider, key, message, group=None):
         self.store.db.execute('INSERT OR IGNORE INTO deliveries(provider,event_key,group_id,message,created) VALUES(?,?,?,?,?)',
                               (provider, key, group, message, self.clock()))
+
+    def schedule_revision(self, provider):
+        """Opaque destination revision for a durable schedule handoff; no secrets."""
+        row = self.store.db.execute('SELECT config FROM destinations WHERE provider=?', (provider,)).fetchone()
+        return hashlib.sha256(row['config'].encode()).hexdigest() if row else None
+
+    def enqueue_scheduled(self, provider, key, message, group, revision, owned=True, created=None):
+        """Idempotent handoff. Never redirect a recovered outbox to new credentials."""
+        destination = self.destinations().get(provider)
+        allowed = (owned and revision is not None and revision == self.schedule_revision(provider)
+                   and destination is not None and destination.enabled
+                   and (not destination.groups or group in destination.groups))
+        self.store.db.execute('INSERT OR IGNORE INTO deliveries(provider,event_key,group_id,message,created) VALUES(?,?,?,?,?)',
+                              (provider,key,group,message,self.clock() if created is None else created))
+        if not allowed:
+            self.store.db.execute("""UPDATE deliveries SET state='skipped',
+                detail='Scheduled destination disabled, changed, or not allowed for this group'
+                WHERE provider=? AND event_key=? AND state='pending' AND attempts=0""", (provider,key))
 
     def collect(self, settings):
         from datetime import datetime, timezone
