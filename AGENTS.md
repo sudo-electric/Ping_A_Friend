@@ -82,3 +82,8 @@ may queue messages to explicitly selected saved/enabled providers. Preserve time
 DST and missed-run semantics, explicit cancellation choices, saved-history retention,
 private-state exclusions and disabled-feature independence. Existing .paf transfers
 do not include the calendar sidecar. See docs/CALENDAR.md.
+
+Preserve the original pre-calendar source at annotated tag `baseline-v0.2.2`
+(commit `f0df087b18895efd5a543c8a0f6bc8039ab966e5`). Do not move/delete that tag or
+rewrite original history. Development and maintenance continue on main/new branches.
+The user explicitly authorized merging PR#7 while keeping this starting point.

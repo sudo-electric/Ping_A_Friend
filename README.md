@@ -309,3 +309,13 @@ delivery queue when destinations are explicitly selected. Its
 controls and limits are in [CALENDAR.md](docs/CALENDAR.md). Restart the source app
 and refresh to test it. Private state and locally built binaries are excluded from Git. The calendar
 sidecar is not yet included in installation transfers; back it up separately.
+
+## Original starting point
+
+The pre-calendar source is preserved at the permanent
+[`baseline-v0.2.2`](https://github.com/sudo-electric/Ping_A_Friend/tree/baseline-v0.2.2)
+tag, commit `f0df087`. Use that snapshot as the original starting point; ongoing
+updates belong on `main` or a new branch. Keep the baseline tag unchanged. It is a
+historical source snapshot, so maintenance/security fixes belong in derived work.
+The optional scheduling module and its separate storage remain documented in
+[CALENDAR.md](docs/CALENDAR.md).

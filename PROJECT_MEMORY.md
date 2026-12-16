@@ -274,3 +274,14 @@ with pinned action commits, full Python/JS tests, generic publication scan and
 dependency audit; Dependabot now proposes action updates too. No host restart,
 real device probe, live provider send or compiled-server execution is authorized
 by this review. See docs/VALIDATION.md for dated checks and limitations.
+
+## Original baseline and PR #7 integration
+
+The user authorized merging PR#7 into main and explicitly asked to preserve the
+original as a starting point. The permanent annotated tag `baseline-v0.2.2` points
+to pre-calendar commit `f0df087b18895efd5a543c8a0f6bc8039ab966e5`. Never move/delete
+that tag or overwrite the archived source. Keep normal development on main or new
+branches and retain merge history; optional calendar code/storage remain separate.
+The tag is historical source, not a promise that its old dependencies are current.
+PR#7 passed the full134-test GitHub suite, JS tests, privacy/dependency checks and
+CodeQL before integration; final checks must also run on the actual merged SHA.
